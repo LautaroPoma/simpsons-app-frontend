@@ -4,6 +4,7 @@ import { deleteCharacter, getCharacterById } from "../api/characters"
 import type { Character } from "../interface/Character"
 import { ModalConfirm } from "../componentes/ModalConfirm"
 
+
 export default function CharacterDetailPage() {
 
   const { id } = useParams()
@@ -19,7 +20,7 @@ export default function CharacterDetailPage() {
     const loadCharacter = async () => {
       try {
         const res = await getCharacterById(Number(id))
-        setCharacter(res)
+        setCharacter(res)       
       } catch (err) {
         setError("Error al cargar personaje")
       } finally {
@@ -52,7 +53,7 @@ export default function CharacterDetailPage() {
         <h1 className="text-4xl font-bold text-yellow-300 mb-2" >
           {character?.name.toUpperCase()}
         </h1>
-        <p className="text-white font-semibold">Personaje de {character?.city.name}</p>
+        <p className="text-white font-semibold">Personaje de {character?.cityName}</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
@@ -93,7 +94,7 @@ export default function CharacterDetailPage() {
 
             <div className="bg-pink-500 p-3 rounded-lg border-2 border-white">
               <p className="font-bold text-white">CIUDAD:</p>
-              <p className="text-white font-semibold">{character?.city.name}</p>
+              <p className="text-white font-semibold">{character?.cityName}</p>
             </div>
 
           </div>

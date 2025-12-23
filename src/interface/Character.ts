@@ -1,5 +1,3 @@
-import type { CitySmallDTO } from "./City"
-
 export interface CharacterCard{
     id: number,
     name: string,
@@ -16,7 +14,8 @@ export interface Character{
     imgUrl: string,
     status: CharacterStatus,
     phrase: string,
-    city: CitySmallDTO
+    cityId: number | null,
+    cityName?: string;
 }
 
 export type CharacterGender = "MALE" | "FEMALE";

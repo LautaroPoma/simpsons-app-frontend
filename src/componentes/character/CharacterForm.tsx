@@ -29,7 +29,7 @@ export const CharacterForm = ({
       imgUrl: "",
       status: "ALIVE",
       phrase: "",
-      city: { id: 0, name: "" }
+      cityId: null
     }
   );
 
@@ -56,17 +56,11 @@ export const CharacterForm = ({
   }
 
   const handleCityChange = (id: number) => {
-    const city = cities.find(c => c.id === id)
-
     setForm(prev => ({
       ...prev,
-      city: {
-        id,
-        name: city?.name || ""
-      }
+      cityId: id
     }))
   }
-
 
   return (
     <div className=" p-6 max-w-4xl mx-auto">
@@ -192,14 +186,15 @@ export const CharacterForm = ({
             <div className="relative">
               <div className="absolute -inset-1 bg-blue-300 rounded-xl transform -rotate-1"></div>
               <select
-                className="relative border-4 border-blue-600 p-4 rounded-xl text-lg bg-white w-full focus:outline-none focus:border-orange-500"
-                value={form.city.id || ""}
+                className="relative border-4 border-blue-600 p-4 rounded-xl text-lg bg-white w-full"
+                value={form.cityId ?? ""}
                 onChange={e => handleCityChange(Number(e.target.value))}
-                disabled={cities.length === 0}
               >
                 <option value="">Selecciona una ciudad</option>
                 {cities.map(city => (
-                  <option key={city.id} value={city.id}>{city.name}</option>
+                  <option key={city.id} value={city.id}>
+                    {city.name}
+                  </option>
                 ))}
               </select>
 
